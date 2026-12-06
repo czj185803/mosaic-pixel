@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>馬賽克小人</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header class="top"><h1>馬賽克小人</h1>
+  <label class="field">名稱 <input id="name" maxlength="40" value="未命名小人"></label>
+  <span class="field">畫布 <input id="cw" type="number" min="1" max="64" value="16" aria-label="寬"> × <input id="ch" type="number" min="1" max="64" value="16" aria-label="高"> <button id="applySize">套用</button></span>
+</header>
+<main class="layout">
+  <section>
+    <div class="group bar"><button id="zoomOut" aria-label="縮小">－</button><span id="zoomv">適合</span><button id="zoomIn" aria-label="放大">＋</button><button id="zoomFit">適合畫面</button>
+      <label class="chk"><input type="checkbox" id="grid" checked> 顯示格線</label></div>
+    <div class="stage" id="stage"><canvas id="board" aria-label="繪圖區"></canvas></div>
+  </section>
+  <aside class="panel">
+    <div class="group"><b>預覽（無格線）</b><canvas id="preview" aria-label="無格線預覽"></canvas></div>
+    <div class="group" id="tools" role="toolbar">
+      <button data-tool="pen" class="on">畫筆</button><button data-tool="erase">橡皮擦</button><button data-tool="fill">填色</button>
+      <button data-tool="pick">吸色</button><button data-tool="pan">平移</button>
+      <button id="undo">復原</button><button id="redo">重做</button>
+      <label class="chk"><input type="checkbox" id="mirror"> 左右對稱</label>
+    </div>
+    <div class="group"><input type="color" id="color" value="#2b55d6" aria-label="色盤">
+      <input id="hex" maxlength="7" value="#2b55d6" placeholder="#RRGGBB" spellcheck="false" autocomplete="off" aria-label="輸入色號">
+      <button id="addC">加入常用色</button><button id="delC">移除常用色</button><div id="swatches"></div></div>
+    <div class="group"><b>圖層</b><ul id="layers"></ul>
+      <button id="addL">新增</button><button id="delL">刪除</button><button id="upL">上移</button><button id="downL">下移</button><button id="renL">改名</button></div>
+    <div class="group"><b>影格</b><div id="frames"></div>
+      <button id="addF">新增</button><button id="dupF">複製</button><button id="delF">刪除</button>
+      <button id="play">播放</button><label class="field">FPS <input id="fps" type="number" min="1" max="24" value="6"></label></div>
+    <div class="group"><b>動態效果</b>
+      <select id="effect" aria-label="效果"></select>
+      <label class="field">影格數 <input id="fcount" type="number" min="2" max="40" value="8"></label>
+      <label class="field">強度 <input id="power" type="number" min="1" max="16" value="2"></label>
+      <label class="chk"><input type="checkbox" id="onlyLayer"> 只動目前圖層</label>
+      <button id="gen" class="main">產生動畫</button></div>
+    <div class="group"><button id="png">下載 PNG</button><button id="gif" class="main">下載 GIF</button>
+      <label class="field">放大 <select id="scale"><option>8</option><option selected>16</option><option>24</option></select></label></div>
+    <div class="group"><button id="save" class="main">儲存</button><button id="backup">匯出備份</button>
+      <label class="btn">匯入備份<input type="file" id="import" accept="application/json" hidden></label></div>
+    <div class="group"><b>我的作品</b><ul id="list"></ul></div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+</body>
+</html>
